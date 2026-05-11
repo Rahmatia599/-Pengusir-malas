@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelompok 5: Pengusir Malas</title>
+    <style>
+        :root {
+            --bg-color: #0b0e14; /* Biru Gelap Luar Angkasa */
+            --primary-color: #00f2ff; /* Cyan Neon */
+            --text-color: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+        }
+
+        .book-container {
+            font-size: 120px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 15px var(--primary-color));
+        }
+
+        /* Efek saat ditekan: Buku seolah-olah bersinar karena energi fokus */
+        .book-container:active {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 30px var(--primary-color));
+        }
+
+        #timer {
+            font-size: 4rem;
+            margin-top: 20px;
+            font-family: 'Courier New', Courier, monospace; /* Gaya digital */
+            color: var(--primary-color);
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-color);
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        h1 { font-weight: 300; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <h1>DEEP FOCUS <small style="font-size: 0.4em;">by Kelompok 5</small></h1>
+
+    <div class="book-container" id="book" onmousedown="startFocus()" onmouseup="stopFocus()" ontouchstart="startFocus()" ontouchend="stopFocus()">
+        📖
+    </div>
+
+    <div id="timer">0.00</div>
+    <div class="status" id="status">SIAP UNTUK FOKUS?</div>
+
+    <script>
+        let startTime;
+        let timerInterval;
+        let isFocusing = false;
+
+        function startFocus() {
+            isFocusing = true;
+            startTime = Date.now();
+            document.getElementById('status').innerText = "TAHAN TERUS... 🚀";
+            
+            timerInterval = setInterval(() => {
+                let elapsedTime = (Date.now() - startTime) / 1000;
+                document.getElementById('timer').innerText = elapsedTime.toFixed(2);
+            }, 100);
+        }
+
+        function stopFocus() {
+            if (!isFocusing) return;
+            isFocusing = false;
+            clearInterval(timerInterval);
+            
+            document.getElementById('status').innerText = "FOKUS TERPUTUS! ⚠️";
+
+            let speech = new SpeechSynthesisUtterance("Ayo fokus!");
+            speech.lang = 'id-ID';
+            speech.rate = 1.2; // Sedikit lebih cepat agar terdengar tegas
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+</body>
+</html>
